@@ -1,0 +1,125 @@
+"use client";
+import { useState } from "react";
+const WA_LINK = "https://wa.me/6283836996494?text=Halo%20Mamih,%20mau%20order%20Motion%20AI!";
+const TIKTOK_LINK = "https://tiktok.com/@tiyansalawasna";
+const FB_LINK = "https://www.facebook.com/share/1bzqgaNSGG/";
+export default function MamihMotionAI() {
+  const [tab, setTab] = useState("utama");
+  const [photo, setPhoto] = useState(null);
+  const [photoUrl, setPhotoUrl] = useState("");
+  const [refVideo, setRefVideo] = useState(null);
+  const [refVideoUrl, setRefVideoUrl] = useState("");
+  const [prompt, setPrompt] = useState("Ikuti gerakan video referensi, natural");
+  const [loading, setLoading] = useState(false);
+  const [videoUrl, setVideoUrl] = useState(""); const [karakter, setKarakter] = useState("")
+  const [produk, setProduk] = useState("");
+  const [promptHasil, setPromptHasil] = useState("");
+  const [catatan, setCatatan] = useState("");
+
+  function onPhoto(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    setPhoto(f); setPhotoUrl(URL.createObjectURL(f));
+  }
+  function onRefVideo(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    setRefVideo(f); setRefVideoUrl(URL.createObjectURL(f));
+  }
+  async function generate() {
+    if (!photo) return alert("Upload foto dulu!");
+    if (tab === "utama" && !refVideo) return alert("Upload video referensi dulu! Ini produk utamanya!");
+    setLoading(true); setVideoUrl("");
+    const fd = new FormData();
+    fd.append("image", photo);
+    if (refVideo) fd.append("referenceVideo", refVideo);
+    fd.append("prompt", prompt);
+    try {
+      const res = await fetch("/api/generate", { method: "POST", body: fd });
+      const data = await res.json();
+      if (data.videoUrl) setVideoUrl(data.videoUrl);
+      else alert(data.error || "Coba lagi");
+    } catch (err) { alert(err.message); }
+    setLoading(false);
+  }
+
+  return (
+    <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, background: "linear-gradient(180deg, #fff1f2 0%, #ffe4e6 40%, #ffffff 100%)", fontFamily: "sans-serif" }}>
+      <h1 style={{ textAlign: "center" }}>✨ MAMIH MOTION AI ✨</h1>
+      <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 12 }}>
+        <a href={WA_LINK} target="_blank" style={{ background: "#25D366", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>💬 WhatsApp</a>
+        <a href={TIKTOK_LINK} target="_blank" style={{ background: "#000", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>🎵 TikTok</a>
+        <a href={FB_LINK} target="_blank" style={{ background: "#1877F2", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>📘 Facebook</a>
+      </div>
+      <p style={{ textAlign: "center", color: "#666" }}>1 Aplikasi, Udah Kumplit Semua</p>
+     <div style={{ textAlign: "center", margin: "14px 0 4px", fontWeight: "bold", fontSize: 16 }}>🔑 BELI AKSES APLIKASINYA, BIKIN SENDIRI!</div>
+<p style={{ textAlign: "center", fontSize: 13, color: "#666", margin: "0 0 10px" }}>Kasih Gmail kamu lewat WA, Mamih aktifin. Kalau kuota habis, otomatis ke-lock.</p>
+<div style={{ display: "flex", gap: 10, justifyContent: "center", margin: "12px 0", flexWrap: "wrap" }}>
+  <div style={{ background: "white", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+    <div style={{ fontWeight: "bold" }}>PAKET HEMAT</div>
+    <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 65.000</div>
+    <div style={{ fontSize: 12, color: "#333", lineHeight: 1.5 }}>5 Video<br />7 Foto ke Gambar<br />10 Prompt Otomatis</div>
+    <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#25D366", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses</a>
+  </div>
+  <div style={{ background: "white", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+    <div style={{ fontWeight: "bold" }}>PAKET LARIS</div>
+    <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 95.000</div>
+    <div style={{ fontSize: 12, color: "#333", lineHeight: 1.5 }}>8 Video<br />15 Foto ke Gambar<br />20 Prompt Otomatis</div>
+    <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#25D366", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses</a>
+  </div>
+  <div style={{ background: "#fff1f2", border: "2px solid #e11d48", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 160, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+    <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN</div>
+    <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 150.000</div>
+    <div style={{ fontSize: 12, color: "#333", lineHeight: 1.5 }}>15 Video<br />20 Foto ke Gambar<br />25 Prompt Otomatis</div>
+    <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#e11d48", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses Sultan</a>
+  </div>
+</div>
+<p style={{ textAlign: "center", fontSize: 11, color: "#999" }}>* Harga bisa berubah sewaktu-waktu</p>
+<div style={{ background: "#fef3c7", border: "2px dashed #f59e0b", borderRadius: 16, padding: 14, textAlign: "center", margin: "10px 0" }}>
+  <div style={{ fontWeight: "bold", fontSize: 16 }}>🔒 LOGIN DULU PAKAI GMAIL</div>
+  <div style={{ fontSize: 13, color: "#666", margin: "6px 0" }}>Beli dulu paketnya, kasih Gmail ke Mamih lewat WA, baru bisa pakai.</div>
+  <input placeholder="Masukkan Gmail kamu..." style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginBottom: 8 }} />
+  <button style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", width: "100%" }}>Cek Akses Saya</button>
+</div>
+
+      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+        <button onClick={() => setTab("utama")} style={{ flex: 1, padding: 12, borderRadius: 10, border: "none", background: tab === "utama" ? "#ff0066" : "#eee", color: tab === "utama" ? "white" : "black", fontWeight: "bold" }}>🔥 PRODUK UTAMA<br />Foto Ikutin Video</button>
+        <button onClick={() => setTab("biasa")} style={{ flex: 1, padding: 12, borderRadius: 10, border: "none", background: tab === "biasa" ? "#7c3aed" : "#eee", color: tab === "biasa" ? "white" : "black" }}>📸 Foto Jadi Video</button>
+      </div>
+
+      <h3>1. FOTO KAMU</h3>
+      <input type="file" accept="image/*" onChange={onPhoto} />
+      {photoUrl && <img src={photoUrl} style={{ width: "100%", borderRadius: 12, marginTop: 8 }} />}
+
+      {tab === "utama" && (<>
+        <h3>2. VIDEO REFERENSI (Gerakannya Diikutin)</h3>
+        <input type="file" accept="video/*" onChange={onRefVideo} />
+        {refVideoUrl && <video src={refVideoUrl} controls style={{ width: "100%", borderRadius: 12, marginTop: 8 }} />}
+      </>)}
+
+      <h3>{tab === "utama" ? "3. CATATAN" : "2. GERAKAN MAU APA?"}</h3>
+      <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={3} style={{ width: "100%", padding: 10, borderRadius: 8 }} />
+
+      <button onClick={generate} style={{ width: "100%", marginTop: 12, padding: 16, fontSize: 18, background: "#ff0066", color: "white", border: "none", borderRadius: 12 }}>
+        {loading ? "Lagi Bikin... Tunggu..." : "BUAT VIDEO"}
+      </button>
+      <div style={{ marginTop: "20px", border: "2px solid #a855f7", padding: "16px", borderRadius: "15px", background: "#fdf4ff" }}>
+        <h3>✨ PROMPT OTOMATIS - AI NILAI DULU</h3>
+        <p>Bebas isi karakter & produk apa aja!</p>
+        <label>📸 FOTO KARAKTER - Upload Foto Karakter</label>
+        <input type="file" accept="image/*" onChange={(e) => setKarakter(e.target.files[0] ? e.target.files[0].name : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />
+        <label>📦 FOTO PRODUK - Upload Foto Produk</label>
+        <input type="file" accept="image/*" onChange={(e) => setProduk(e.target.files[0] ? e.target.files[0].name : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />
+        <button onClick={() => setPromptHasil("Buatkan video dari foto ini. Pertahankan wajah dan pakaian asli dari foto: " + (karakter || "sesuai foto") + ". Produk yang ditampilkan: " + (produk || "sesuai foto") + ". Produk harus terlihat jelas, dipegang natural. Ikuti gerakan video referensi, halus dan realistis. " + (catatan ? "Catatan: " + catatan : ""))} style={{ width: "100%", padding: "12px", background: "#a855f7", color: "white", border: "none", borderRadius: "10px", fontWeight: "bold", cursor: "pointer" }}>✨ BUAT PROMPT OTOMATIS</button>
+        {promptHasil && (<div style={{ marginTop: "12px", background: "white", padding: "12px", borderRadius: "10px" }}><b>HASIL PROMPT AI:</b><p>{promptHasil}</p><button onClick={() => navigator.clipboard.writeText(promptHasil)} style={{ padding: "8px 15px", background: "#22c55e", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>📋 COPY PROMPT</button></div>)}
+      </div>
+
+      {videoUrl && (
+        <div style={{ marginTop: 16 }}>
+          <h3>HASILNYA:</h3>
+          <video src={videoUrl} controls autoPlay loop style={{ width: "100%", borderRadius: 12 }} />
+        </div>
+      )}
+    </div>
+  );
+}
