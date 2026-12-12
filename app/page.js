@@ -5,6 +5,8 @@ const TIKTOK_LINK = "https://tiktok.com/@tiyansalawasna";
 const FB_LINK = "https://www.facebook.com/share/1bzqgaNSGG/";
 export default function MamihMotionAI() {
   const [tab, setTab] = useState("utama");
+const [saldo, setSaldo] = useState(5);
+const [showTopUp, setShowTopUp] = useState(false);
   const [photo, setPhoto] = useState(null);
   const [photoUrl, setPhotoUrl] = useState("");
   const [refVideo, setRefVideo] = useState(null);
@@ -28,6 +30,8 @@ const [previewProduk, setPreviewProduk] = useState(null)
     setRefVideo(f); setRefVideoUrl(URL.createObjectURL(f));
   }
   async function generate() {
+    if (saldo <= 0) return alert("Saldo habis! Top Up dulu ya!");
+setSaldo(saldo - 1);
     if (!photo) return alert("Upload foto dulu!");
     if (tab === "utama" && !refVideo) return alert("Upload video referensi dulu! Ini produk utamanya!");
     setLoading(true); setVideoUrl("");
@@ -46,6 +50,13 @@ const [previewProduk, setPreviewProduk] = useState(null)
 
   return (
     <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, background: "linear-gradient(180deg, #fff1f2 0%, #ffe4e6 40%, #ffffff 100%)", fontFamily: "sans-serif" }}>
+     <div style={{ background: "white", borderRadius: 16, padding: 12, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+  <div>
+    <div style={{ fontSize: 12, color: "#666" }}>SALDO KUOTA KAMU</div>
+    <div style={{ fontSize: 22, fontWeight: "bold" }}>{saldo} Video</div>
+  </div>
+  <button onClick={() => setShowTopUp(true)} style={{ background: "#e11d48", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", border: "none" }}>+ Top Up</button>
+</div> 
       <h1 style={{ textAlign: "center" }}>✨ MAMIH MOTION AI ✨</h1>
       <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 12 }}>
         <a href={WA_LINK} target="_blank" style={{ background: "#25D366", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>💬 WhatsApp</a>
@@ -103,7 +114,7 @@ const [previewProduk, setPreviewProduk] = useState(null)
       <h3>{tab === "utama" ? "3. CATATAN" : "2. GERAKAN MAU APA?"}</h3>
       <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={3} style={{ width: "100%", padding: 10, borderRadius: 8 }} />
 
-      <button onClick={generate} style={{ width: "100%", marginTop: 12, padding: 16, fontSize: 18, background: "#ff0066", color: "white", border: "none", borderRadius: 12 }}>
+      <button onClick={generate}  disabled={saldo <= 0} style={{ width: "100%", marginTop: 12, padding: 16, fontSize: 18, background: "#ff0066", color: "white", border: "none", borderRadius: 12 }}>
         {loading ? "Lagi Bikin... Tunggu..." : "BUAT VIDEO"}
       </button>
       <div style={{ marginTop: "20px", border: "2px solid #a855f7", padding: "16px", borderRadius: "15px", background: "#fdf4ff" }}>
@@ -134,3 +145,28 @@ const [previewProduk, setPreviewProduk] = useState(null)
     </div>
   );
 }
+{showTopUp && (
+<div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 99, padding: 16 }}>
+<div style={{ background: "white", borderRadius: 20, padding: 16, width: "100%", maxWidth: 360, textAlign: "center" }}>
+<div style={{ fontWeight: "bold", fontSize: 18 }}>💰 TOP UP KUOTA</div>
+<p style={{ fontSize: 13, color: "#666" }}>Pilih paket, scan QRIS, saldo langsung nambah!</p>
+<div onClick={() => { setSaldo(saldo + 5); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
+<div style={{ fontWeight: "bold" }}>PAKET HEMAT - Rp 65.000</div>
+<div style={{ fontSize: 13 }}>+ 5 Video</div>
+<div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
+</div>
+<div onClick={() => { setSaldo(saldo + 8); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
+<div style={{ fontWeight: "bold" }}>PAKET LARIS - Rp 95.000</div>
+<div style={{ fontSize: 13 }}>+ 8 Video</div>
+<div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
+</div>
+<div onClick={() => { setSaldo(saldo + 15); setShowTopUp(false); }} style={{ border: "2px solid #e11d48", borderRadius: 12, padding: 12, marginBottom: 12, cursor: "pointer", background: "#fff1f2" }}>
+<div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN - Rp 150.000</div>
+<div style={{ fontSize: 13 }}>+ 15 Video</div>
+<div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
+</div>
+<div style={{ background: "#f3f4f6", borderRadius: 12, padding: 10, fontSize: 12, marginBottom: 12 }}>📷 QRIS MAMIH MOTION AI<br />Nanti QRIS asli taroh disini</div>
+<button onClick={() => setShowTopUp(false)} style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", width: "100%", border: "none" }}>Tutup</button>
+</div>
+</div>
+)}
