@@ -5,7 +5,11 @@ const TIKTOK_LINK = "https://tiktok.com/@tiyansalawasna";
 const FB_LINK = "https://www.facebook.com/share/1bzqgaNSGG/";
 export default function MamihMotionAI() {
   const [tab, setTab] = useState("utama");
-const [saldo, setSaldo] = useState(5);
+const [saldo, setSaldo] = useState(5);const [email, setEmail] = useState("");
+function cekAkses() {
+if (!email.includes("@")) return alert("Isi Gmail yang bener ya!");
+alert("Selamat datang! Saldo kamu: " + saldo);
+}
 const [showTopUp, setShowTopUp] = useState(false);
   const [photo, setPhoto] = useState(null);
   const [photoUrl, setPhotoUrl] = useState("");
@@ -90,8 +94,8 @@ setSaldo(saldo - 1);
 <div style={{ background: "#fef3c7", border: "2px dashed #f59e0b", borderRadius: 16, padding: 14, textAlign: "center", margin: "10px 0" }}>
   <div style={{ fontWeight: "bold", fontSize: 16 }}>🔒 LOGIN DULU PAKAI GMAIL</div>
   <div style={{ fontSize: 13, color: "#666", margin: "6px 0" }}>Beli dulu paketnya, kasih Gmail ke Mamih lewat WA, baru bisa pakai.</div>
-  <input placeholder="Masukkan Gmail kamu..." style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginBottom: 8 }} />
-  <button style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", width: "100%" }}>Cek Akses Saya</button>
+  <input value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="Masukkan Gmail kamu..." style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginBottom: 8 }} />
+  <button onClick={cekAkses} style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", width: "100%" }}>Cek Akses Saya</button>
 </div>
 
       <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
