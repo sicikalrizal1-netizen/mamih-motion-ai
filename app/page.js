@@ -145,8 +145,6 @@ setSaldo(saldo - 1);
         </div>
       )}
     </div>
-  );
-}
 {showTopUp && (
 <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 99, padding: 16 }}>
 <div style={{ background: "white", borderRadius: 20, padding: 16, width: "100%", maxWidth: 360, textAlign: "center" }}>
@@ -172,3 +170,5 @@ setSaldo(saldo - 1);
 </div>
 </div>
 )}
+</div>);
+}
