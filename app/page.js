@@ -91,6 +91,8 @@ const [previewProduk, setPreviewProduk] = useState(null)
       <h3>1. FOTO KAMU</h3>
       <input type="file" accept="image/*" onChange={onPhoto} />
       {photoUrl && <img src={photoUrl} style={{ width: "100%", borderRadius: 12, marginTop: 8 }} />}
+      {photoUrl && <button onClick={()=>{setPhoto(null); setPhotoUrl(null);}}>❌ karakte / Ganti Foto</button>}
+      
 
       {tab === "utama" && (<>
         <h3>2. VIDEO REFERENSI (Gerakannya Diikutin)</h3>
@@ -108,9 +110,17 @@ const [previewProduk, setPreviewProduk] = useState(null)
         <h3>✨ PROMPT OTOMATIS - AI NILAI DULU</h3>
         <p>Bebas isi karakter & produk apa aja!</p>
         <label>📸 FOTO KARAKTER - Upload Foto Karakter</label>
-        <input type="file" accept="image/*" onChange={(e) => setKarakter(e.target.files[0] ? e.target.files[0]: "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />{karakter && <img src={URL.createObjectURL(karakter)} width="120" />}
+        <input type="file" accept="image/*" onChange={(e) => setKarakter(e.target.files[0] ? e.target.files[0]: "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />{karakter && (<div>
+<img src={URL.createObjectURL(karakter)} width="120" />
+<br/>
+<button onClick={()=>setKarakter(null)} style={{background:"red",color:"white",padding:"5px 10px",borderRadius:"8px",border:"none",cursor:"pointer"}}>❌ Hapus Karakter</button>
+</div>)}
         <label>📦 FOTO PRODUK - Upload Foto Produk</label>
-        <input type="file" accept="image/*" onChange={(e) => setProduk(e.target.files[0] ? e.target.files[0] : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />{produk && <img src={URL.createObjectURL(produk)} width="120" />}
+        <input type="file" accept="image/*" onChange={(e) => setProduk(e.target.files[0] ? e.target.files[0] : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />{produk && (<div>
+<img src={URL.createObjectURL(produk)} width="120" />
+<br/>
+<button onClick={()=>setProduk(null)} style={{background:"red",color:"white",padding:"5px 10px",borderRadius:"8px",border:"none",cursor:"pointer"}}>❌ Hapus Produk</button>
+</div>)}
         <button onClick={() => setPromptHasil("Buatkan video dari foto ini. Pertahankan wajah dan pakaian asli dari foto: " + (karakter ? "foto karakter yang diupload" : "sesuai foto") + ". Produk yang ditampilkan: " + (produk  ? "foto produk yang diupload" : "sesuai foto")+ ". Produk harus terlihat jelas, dipegang natural. Ikuti gerakan video referensi, halus dan realistis. " + (catatan ? "Catatan: " + catatan : ""))} style={{ width: "100%", padding: "12px", background: "#a855f7", color: "white", border: "none", borderRadius: "10px", fontWeight: "bold", cursor: "pointer" }}>✨ BUAT PROMPT OTOMATIS</button>
         {promptHasil && (<div style={{ marginTop: "12px", background: "white", padding: "12px", borderRadius: "10px" }}><b>HASIL PROMPT AI:</b><p>{promptHasil}</p><button onClick={() => navigator.clipboard.writeText(promptHasil)} style={{ padding: "8px 15px", background: "#22c55e", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>📋 COPY PROMPT</button></div>)}
       </div>
