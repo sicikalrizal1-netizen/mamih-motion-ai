@@ -95,10 +95,8 @@ setSaldo(saldo - 1);
   <div style={{ fontWeight: "bold", fontSize: 16 }}>🔒 LOGIN DULU PAKAI GMAIL</div>
   <div style={{ fontSize: 13, color: "#666", margin: "6px 0" }}>Beli dulu paketnya, kasih Gmail ke Mamih lewat WA, baru bisa pakai.</div>
   <input value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="Masukkan Gmail kamu..." style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginBottom: 8 }} />
-  <button style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", width: "100%" }}>Cek Akses Saya</button>
-</div>
-
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+ <button onClick={cekAkses} style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10 }}>Cek Akses Saya</button>
+  <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
         <button onClick={() => setTab("utama")} style={{ flex: 1, padding: 12, borderRadius: 10, border: "none", background: tab === "utama" ? "#ff0066" : "#eee", color: tab === "utama" ? "white" : "black", fontWeight: "bold" }}>🔥 PRODUK UTAMA<br />Foto Ikutin Video</button>
         <button onClick={() => setTab("biasa")} style={{ flex: 1, padding: 12, borderRadius: 10, border: "none", background: tab === "biasa" ? "#7c3aed" : "#eee", color: tab === "biasa" ? "white" : "black" }}>📸 Foto Jadi Video</button>
       </div>
