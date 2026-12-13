@@ -146,19 +146,19 @@ export default function MamihMotionAI()
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 99, padding: 16 }}>
           <div style={{ background: "white", borderRadius: 20, padding: 16, width: "100%", maxWidth: 360, textAlign: "center" }}>
             <div style={{ fontWeight: "bold", fontSize: 18 }}>💰 TOP UP KUOTA</div>
-            <p style={{ fontSize: 13, color: "#666" }}>Pilih paket,  Transfer BRI / BCA, saldo langsung nambah!</p>
-            <div onClick={() => { setSaldo(saldo + 5); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
+            <p style={{ fontSize: 13, color: "#666" }}>Pilih paket,  Transfer BRI / BCA, lalu konfirmasi via WA!</p>
+            <div onClick={() => { window.open(WA_LINK, "_blank"); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
               <div style={{ fontWeight: "bold" }}>PAKET HEMAT - Rp 65.000</div>
 
-              <div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
+              <div style={{ fontSize: 11, color: "#e11d48" }}>Sudah Transfer, Konfirmasi WA</div>
             </div>
-            <div onClick={() => { setSaldo(saldo + 8); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
+            <div onClick={() => { window.open(WA_LINK, "_blank"); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
               <div style={{ fontWeight: "bold" }}>PAKET LARIS - Rp 95.000</div>
-              <div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
+              <div style={{ fontSize: 11, color: "#e11d48" }}>Sudah Transfer, Konfirmasi WA</div>
             </div>
-            <div onClick={() => { setSaldo(saldo + 15); setShowTopUp(false); }} style={{ border: "2px solid #e11d48", borderRadius: 12, padding: 12, marginBottom: 12, cursor: "pointer", background: "#fff1f2" }}>
+            <div onClick={() => {window.open(WA_LINK, "_blank")); setShowTopUp(false); }} style={{ border: "2px solid #e11d48", borderRadius: 12, padding: 12, marginBottom: 12, cursor: "pointer", background: "#fff1f2" }}>
               <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN - Rp 150.000</div>
-              <div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
+              <div style={{ fontSize: 11, color: "#e11d48" }}>Sudah Transfer, Konfirmasi WA</div>
             </div>
             <div style={{ background: "#f3f4f6", borderRadius: 12, padding: 10, fontSize: 12, marginBottom: 12 }}>📷 BRI - 010001033112537 <br /> BCA - 2782303610 <br /> a.n. YANA.PERMANA</div>
             <button onClick={() => setShowTopUp(false)} style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", width: "100%", border: "none" }}>Tutup</button>
