@@ -156,8 +156,8 @@ export default function MamihMotionAI()
               <div style={{ fontWeight: "bold" }}>PAKET LARIS - Rp 95.000</div>
               <div style={{ fontSize: 11, color: "#e11d48" }}>Sudah Transfer, Konfirmasi WA</div>
             </div>
-            <div onClick={() => {window.open(WA_LINK, "_blank")); setShowTopUp(false); }} style={{ border: "2px solid #e11d48", borderRadius: 12, padding: 12, marginBottom: 12, cursor: "pointer", background: "#fff1f2" }}>
-              <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN - Rp 150.000</div>
+                       <div onClick={() => { window.open(WA_LINK, "_blank"); setShowTopUp(false); }} style={{ border: "2px solid #e11d48", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
+                       <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN - Rp 150.000</div>
               <div style={{ fontSize: 11, color: "#e11d48" }}>Sudah Transfer, Konfirmasi WA</div>
             </div>
             <div style={{ background: "#f3f4f6", borderRadius: 12, padding: 10, fontSize: 12, marginBottom: 12 }}>📷 BRI - 010001033112537 <br /> BCA - 2782303610 <br /> a.n. YANA.PERMANA</div>
