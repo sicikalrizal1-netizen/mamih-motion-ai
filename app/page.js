@@ -61,7 +61,15 @@ export default function MamihMotionAI()
         </div>
         <button onClick={() => setShowTopUp(true)} style={{ background: "#e11d48", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", border: "none" }}>+ Top Up</button>
       </div>
-      <h1 style={{ textAlign: "center" }}>✨ MAMIH MOTION AI ✨</h1>
+      <div style={{textAlign:"center", background:"white", color:"black", borderRadius:16, padding:12, marginBottom:12}}>
+<div style={{background:"#ff2d55", color:"white", display:"inline-block", padding:"4px 12px", borderRadius:20, fontWeight:"bold", fontSize:12}}>VIDEO GENERATOR</div>
+<img src="/mamih.jpg" style={{width:"100%", maxWidth:280, borderRadius:12, margin:"10px auto", display:"block"}} />
+<h1 style={{margin:"4px 0", fontSize:26}}>MAMIH MOTION AI</h1>
+<div style={{fontSize:12, letterSpacing:2}}>Create • Generate • Inspire</div>
+<div style={{textAlign:"left", background:"#ffeef2", padding:10, borderRadius:12, marginTop:10, fontSize:13}}>
+<b>FEATURES</b><br/>✅ Motion Control<br/>✅ Foto to Video<br/>✅ UGC Otomatis<br/>✅ Prompt Otomatis
+</div>
+</div>
       <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 12 }}>
         <a href={WA_LINK} target="_blank" style={{ background: "#25D366", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>💬 WhatsApp</a>
         <a href={TIKTOK_LINK} target="_blank" style={{ background: "#000", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>🎵 TikTok</a>
