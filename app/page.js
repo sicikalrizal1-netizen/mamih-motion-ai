@@ -53,7 +53,7 @@ export default function MamihMotionAI()
   }
 
   return (
-    <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, background: "linear-gradient(180deg, #fff1f2 0%, #ffe4e6 40%, #ffffff 100%)", fontFamily: "sans-serif" }}>
+    <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, background: "linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 40%, #4c1d95 100%)",color: "white", fontFamily: "sans-serif" }}>
       <div style={{ background: "white", borderRadius: 16, padding: 12, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
         <div>
           <div style={{ fontSize: 12, color: "#666" }}>SALDO KUOTA KAMU</div>
