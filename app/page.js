@@ -74,19 +74,16 @@ setSaldo(saldo - 1);
   <div style={{ background: "white", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
     <div style={{ fontWeight: "bold" }}>PAKET HEMAT</div>
     <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 65.000</div>
-    <div style={{ fontSize: 12, color: "#333", lineHeight: 1.5 }}>5 Video<br />7 Foto ke Gambar<br />10 Prompt Otomatis</div>
     <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#25D366", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses</a>
   </div>
   <div style={{ background: "white", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
     <div style={{ fontWeight: "bold" }}>PAKET LARIS</div>
     <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 95.000</div>
-    <div style={{ fontSize: 12, color: "#333", lineHeight: 1.5 }}>8 Video<br />15 Foto ke Gambar<br />20 Prompt Otomatis</div>
     <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#25D366", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses</a>
   </div>
   <div style={{ background: "#fff1f2", border: "2px solid #e11d48", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 160, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
     <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN</div>
     <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 150.000</div>
-    <div style={{ fontSize: 12, color: "#333", lineHeight: 1.5 }}>15 Video<br />20 Foto ke Gambar<br />25 Prompt Otomatis</div>
     <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#e11d48", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses Sultan</a>
   </div>
 </div>
@@ -152,17 +149,15 @@ setSaldo(saldo - 1);
 <p style={{ fontSize: 13, color: "#666" }}>Pilih paket, scan QRIS, saldo langsung nambah!</p>
 <div onClick={() => { setSaldo(saldo + 5); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
 <div style={{ fontWeight: "bold" }}>PAKET HEMAT - Rp 65.000</div>
-<div style={{ fontSize: 13 }}>+ 5 Video</div>
+
 <div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
 </div>
 <div onClick={() => { setSaldo(saldo + 8); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
 <div style={{ fontWeight: "bold" }}>PAKET LARIS - Rp 95.000</div>
-<div style={{ fontSize: 13 }}>+ 8 Video</div>
 <div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
 </div>
 <div onClick={() => { setSaldo(saldo + 15); setShowTopUp(false); }} style={{ border: "2px solid #e11d48", borderRadius: 12, padding: 12, marginBottom: 12, cursor: "pointer", background: "#fff1f2" }}>
 <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN - Rp 150.000</div>
-<div style={{ fontSize: 13 }}>+ 15 Video</div>
 <div style={{ fontSize: 11, color: "#e11d48" }}>Klik buat simulasi Top Up</div>
 </div>
 <div style={{ background: "#f3f4f6", borderRadius: 12, padding: 10, fontSize: 12, marginBottom: 12 }}>📷 QRIS MAMIH MOTION AI<br />Nanti QRIS asli taroh disini</div>
