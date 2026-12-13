@@ -54,7 +54,7 @@ export default function MamihMotionAI()
 
   return (
     <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, background: "linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 40%, #4c1d95 100%)",color: "white", fontFamily: "sans-serif" }}>
-      <div style={{ background: "white", borderRadius: 16, padding: 12, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+      <div style={{ background: "2d1b4e", borderRadius: 16, padding: 12, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
         <div>
           <div style={{ fontSize: 12, color: "#666" }}>SALDO KUOTA KAMU</div>
           <div style={{ fontSize: 22, fontWeight: "bold" }}>{saldo} Video</div>
@@ -71,24 +71,24 @@ export default function MamihMotionAI()
       <div style={{ textAlign: "center", margin: "14px 0 4px", fontWeight: "bold", fontSize: 16 }}>🔑 BELI AKSES APLIKASINYA, BIKIN SENDIRI!</div>
       <p style={{ textAlign: "center", fontSize: 13, color: "#666", margin: "0 0 10px" }}>Kasih Gmail kamu lewat WA, Mamih aktifin. Kalau kuota habis, otomatis ke-lock.</p>
       <div style={{ display: "flex", gap: 10, justifyContent: "center", margin: "12px 0", flexWrap: "wrap" }}>
-        <div style={{ background: "white", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+        <div style={{ background: "2d1b4e", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
           <div style={{ fontWeight: "bold" }}>PAKET HEMAT</div>
           <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 65.000</div>
           <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#25D366", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses</a>
         </div>
-        <div style={{ background: "white", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+        <div style={{ background: "2d1b4e", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
           <div style={{ fontWeight: "bold" }}>PAKET LARIS</div>
           <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 95.000</div>
           <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#25D366", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses</a>
         </div>
-        <div style={{ background: "#fff1f2", border: "2px solid #e11d48", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 160, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+        <div style={{ background: "#2d1b4e", border: "2px solid #e11d48", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 160, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
           <div style={{ fontWeight: "bold" }}>⭐ PAKET SULTAN</div>
           <div style={{ fontSize: 22, fontWeight: "bold", color: "#e11d48" }}>Rp 150.000</div>
           <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#e11d48", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses Sultan</a>
         </div>
       </div>
       <p style={{ textAlign: "center", fontSize: 11, color: "#999" }}>* Harga bisa berubah sewaktu-waktu</p>
-      <div style={{ background: "#fef3c7", border: "2px dashed #f59e0b", borderRadius: 16, padding: 14, textAlign: "center", margin: "10px 0" }}>
+      <div style={{ background: "#2d1b4e", border: "2px dashed #f59e0b", borderRadius: 16, padding: 14, textAlign: "center", margin: "10px 0" }}>
         <div style={{ fontWeight: "bold", fontSize: 16 }}>🔒 LOGIN DULU PAKAI GMAIL</div>
         <div style={{ fontSize: 13, color: "#666", margin: "6px 0" }}>Beli dulu paketnya, kasih Gmail ke Mamih lewat WA, baru bisa pakai.</div>
         <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Masukkan Gmail kamu..." style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginBottom: 8 }} />
@@ -120,19 +120,19 @@ export default function MamihMotionAI()
           <h3>✨ PROMPT OTOMATIS - AI NILAI DULU</h3>
           <p>Bebas isi karakter & produk apa aja!</p>
           <label>📸 FOTO KARAKTER - Upload Foto Karakter</label>
-          <input type="file" accept="image/*" onChange={(e) => setKarakter(e.target.files[0] ? e.target.files[0] : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />{karakter && (<div>
+          <input type="file" accept="image/*" onChange={(e) => setKarakter(e.target.files[0] ? e.target.files[0] : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "2d1b4e", borderRadius: "8px" }} />{karakter && (<div>
             <img src={URL.createObjectURL(karakter)} width="120" />
             <br />
             <button onClick={() => setKarakter(null)} style={{ background: "red", color: "white", padding: "5px 10px", borderRadius: "8px", border: "none", cursor: "pointer" }}>❌ Hapus Karakter</button>
           </div>)}
           <label>📦 FOTO PRODUK - Upload Foto Produk</label>
-          <input type="file" accept="image/*" onChange={(e) => setProduk(e.target.files[0] ? e.target.files[0] : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "white", borderRadius: "8px" }} />{produk && (<div>
+          <input type="file" accept="image/*" onChange={(e) => setProduk(e.target.files[0] ? e.target.files[0] : "")} style={{ width: "100%", padding: "10px", margin: "5px 0 12px", background: "2d1b4e", borderRadius: "8px" }} />{produk && (<div>
             <img src={URL.createObjectURL(produk)} width="120" />
             <br />
             <button onClick={() => setProduk(null)} style={{ background: "red", color: "white", padding: "5px 10px", borderRadius: "8px", border: "none", cursor: "pointer" }}>❌ Hapus Produk</button>
           </div>)}
           <button onClick={() => setPromptHasil("Buatkan video dari foto ini. Pertahankan wajah dan pakaian asli dari foto: " + (karakter ? "foto karakter yang diupload" : "sesuai foto") + ". Produk yang ditampilkan: " + (produk ? "foto produk yang diupload" : "sesuai foto") + ". Produk harus terlihat jelas, dipegang natural. Ikuti gerakan video referensi, halus dan realistis. " + (catatan ? "Catatan: " + catatan : ""))} style={{ width: "100%", padding: "12px", background: "#a855f7", color: "white", border: "none", borderRadius: "10px", fontWeight: "bold", cursor: "pointer" }}>✨ BUAT PROMPT OTOMATIS</button>
-          {promptHasil && (<div style={{ marginTop: "12px", background: "white", padding: "12px", borderRadius: "10px" }}><b>HASIL PROMPT AI:</b><p>{promptHasil}</p><button onClick={() => navigator.clipboard.writeText(promptHasil)} style={{ padding: "8px 15px", background: "#22c55e", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>📋 COPY PROMPT</button></div>)}
+          {promptHasil && (<div style={{ marginTop: "12px", background: "2d1b4e", padding: "12px", borderRadius: "10px" }}><b>HASIL PROMPT AI:</b><p>{promptHasil}</p><button onClick={() => navigator.clipboard.writeText(promptHasil)} style={{ padding: "8px 15px", background: "#22c55e", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>📋 COPY PROMPT</button></div>)}
         </div>
 
         {videoUrl && (
@@ -144,7 +144,7 @@ export default function MamihMotionAI()
       </div>
       {showTopUp && (
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 99, padding: 16 }}>
-          <div style={{ background: "white", borderRadius: 20, padding: 16, width: "100%", maxWidth: 360, textAlign: "center" }}>
+          <div style={{ background: "2d1b4e", borderRadius: 20, padding: 16, width: "100%", maxWidth: 360, textAlign: "center" }}>
             <div style={{ fontWeight: "bold", fontSize: 18 }}>💰 TOP UP KUOTA</div>
             <p style={{ fontSize: 13, color: "#666" }}>Pilih paket,  Transfer BRI / BCA, lalu konfirmasi via WA!</p>
             <div onClick={() => { window.open(WA_LINK, "_blank"); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
