@@ -4,8 +4,7 @@ const WA_LINK = "https://wa.me/6283836996494?text=Halo%20Mamih,%20mau%20order%20
 const TIKTOK_LINK = "https://tiktok.com/@tiyansalawasna";
 const FB_LINK = "https://www.facebook.com/share/1bzqgaNSGG/";
 export default function MamihMotionAI() {
-  const [tab, setTab] = useState("utama");
-const [saldo, setSaldo] = useState(5);const [email, setEmail] = useState("");
+  const [tab, setTab] = useState("utama");0const [saldo, setSaldo] = useState(0);const [email, setEmail] = useState("");
 function cekAkses() {
 if (!email.includes("@")) return alert("Isi Gmail yang bener ya!");
 alert("Selamat datang! Saldo kamu: " + saldo);
