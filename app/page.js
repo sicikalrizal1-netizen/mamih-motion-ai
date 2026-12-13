@@ -56,7 +56,7 @@ export default function MamihMotionAI()
     <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, background: "linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 40%, #4c1d95 100%)",color: "white", fontFamily: "sans-serif" }}>
       <div style={{ background: "2d1b4e", borderRadius: 16, padding: 12, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
         <div>
-          <div style={{ fontSize: 12, color: "#666" }}>SALDO KUOTA KAMU</div>
+          <div style={{ fontSize: 12, color: "white" }}>SALDO KUOTA KAMU</div>
           <div style={{ fontSize: 22, fontWeight: "bold" }}>{saldo} Video</div>
         </div>
         <button onClick={() => setShowTopUp(true)} style={{ background: "#e11d48", color: "white", padding: "10px 16px", borderRadius: 10, fontWeight: "bold", border: "none" }}>+ Top Up</button>
@@ -67,9 +67,9 @@ export default function MamihMotionAI()
         <a href={TIKTOK_LINK} target="_blank" style={{ background: "#000", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>🎵 TikTok</a>
         <a href={FB_LINK} target="_blank" style={{ background: "#1877F2", color: "white", padding: "8px 14px", borderRadius: 20, textDecoration: "none", fontWeight: "bold" }}>📘 Facebook</a>
       </div>
-      <p style={{ textAlign: "center", color: "#666" }}>1 Aplikasi, Udah Kumplit Semua</p>
+      <p style={{ textAlign: "center", color: "white" }}>1 Aplikasi, Udah Kumplit Semua</p>
       <div style={{ textAlign: "center", margin: "14px 0 4px", fontWeight: "bold", fontSize: 16 }}>🔑 BELI AKSES APLIKASINYA, BIKIN SENDIRI!</div>
-      <p style={{ textAlign: "center", fontSize: 13, color: "#666", margin: "0 0 10px" }}>Kasih Gmail kamu lewat WA, Mamih aktifin. Kalau kuota habis, otomatis ke-lock.</p>
+      <p style={{ textAlign: "center", fontSize: 13, color: "white", margin: "0 0 10px" }}>Kasih Gmail kamu lewat WA, Mamih aktifin. Kalau kuota habis, otomatis ke-lock.</p>
       <div style={{ display: "flex", gap: 10, justifyContent: "center", margin: "12px 0", flexWrap: "wrap" }}>
         <div style={{ background: "2d1b4e", borderRadius: 16, padding: 12, textAlign: "center", flex: 1, minWidth: 140, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
           <div style={{ fontWeight: "bold" }}>PAKET HEMAT</div>
@@ -87,10 +87,10 @@ export default function MamihMotionAI()
           <a href={WA_LINK} target="_blank" style={{ display: "block", background: "#e11d48", color: "white", padding: "8px", borderRadius: 10, textDecoration: "none", fontWeight: "bold", marginTop: 8 }}>Beli Akses Sultan</a>
         </div>
       </div>
-      <p style={{ textAlign: "center", fontSize: 11, color: "#999" }}>* Harga bisa berubah sewaktu-waktu</p>
+      <p style={{ textAlign: "center", fontSize: 11, color: "white" }}>* Harga bisa berubah sewaktu-waktu</p>
       <div style={{ background: "#2d1b4e", border: "2px dashed #f59e0b", borderRadius: 16, padding: 14, textAlign: "center", margin: "10px 0" }}>
         <div style={{ fontWeight: "bold", fontSize: 16 }}>🔒 LOGIN DULU PAKAI GMAIL</div>
-        <div style={{ fontSize: 13, color: "#666", margin: "6px 0" }}>Beli dulu paketnya, kasih Gmail ke Mamih lewat WA, baru bisa pakai.</div>
+        <div style={{ fontSize: 13, color: "white", margin: "6px 0" }}>Beli dulu paketnya, kasih Gmail ke Mamih lewat WA, baru bisa pakai.</div>
         <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Masukkan Gmail kamu..." style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid #ddd", marginBottom: 8 }} />
         <button onClick={cekAkses} style={{ background: "#111", color: "white", padding: "10px 16px", borderRadius: 10 }}>Cek Akses Saya</button>
         <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
@@ -146,7 +146,7 @@ export default function MamihMotionAI()
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 99, padding: 16 }}>
           <div style={{ background: "2d1b4e", borderRadius: 20, padding: 16, width: "100%", maxWidth: 360, textAlign: "center" }}>
             <div style={{ fontWeight: "bold", fontSize: 18 }}>💰 TOP UP KUOTA</div>
-            <p style={{ fontSize: 13, color: "#666" }}>Pilih paket,  Transfer BRI / BCA, lalu konfirmasi via WA!</p>
+            <p style={{ fontSize: 13, color: "white" }}>Pilih paket,  Transfer BRI / BCA, lalu konfirmasi via WA!</p>
             <div onClick={() => { window.open(WA_LINK, "_blank"); setShowTopUp(false); }} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 12, marginBottom: 8, cursor: "pointer" }}>
               <div style={{ fontWeight: "bold" }}>PAKET HEMAT - Rp 65.000</div>
 
